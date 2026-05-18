@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NOVA · Analytics Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-dot">N</div>
+      <span class="logo-name">NOVA</span>
+    </div>
+    <nav>
+      <div class="nav-label">Main</div>
+      <div class="nav-item active"><span class="icon">◈</span> Overview</div>
+      <div class="nav-item"><span class="icon">◉</span> Analytics</div>
+      <div class="nav-item"><span class="icon">◫</span> Reports <span class="badge">3</span></div>
+      <div class="nav-label">Manage</div>
+      <div class="nav-item"><span class="icon">◷</span> Projects</div>
+      <div class="nav-item"><span class="icon">◎</span> Customers</div>
+      <div class="nav-item"><span class="icon">◌</span> Transactions</div>
+      <div class="nav-label">System</div>
+      <div class="nav-item"><span class="icon">◈</span> Settings</div>
+      <div class="nav-item"><span class="icon">◍</span> Help</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">AM</div>
+      <div class="user-info">
+        <div class="name">Alex Morgan</div>
+        <div class="role">admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Dashboard <span>Overview</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-chip" id="dateChip"></div>
+        <button class="btn-primary">＋ New Report</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-icon">💰</div>
+          </div>
+          <div class="kpi-value" id="kv1">$0</div>
+          <div class="kpi-delta up" id="kd1">▲ +12.4% vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Active Users</div>
+            <div class="kpi-icon">👤</div>
+          </div>
+          <div class="kpi-value" id="kv2">0</div>
+          <div class="kpi-delta up" id="kd2">▲ +8.1% vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Conversion</div>
+            <div class="kpi-icon">⚡</div>
+          </div>
+          <div class="kpi-value" id="kv3">0%</div>
+          <div class="kpi-delta down" id="kd3">▼ −1.2% vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Open Tickets</div>
+            <div class="kpi-icon">🎫</div>
+          </div>
+          <div class="kpi-value" id="kv4">0</div>
+          <div class="kpi-delta up" id="kd4">▲ Resolved 94 today</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+
+        <!-- Line Chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Revenue Trend</div>
+              <div class="panel-sub">Jan – Jun 2026</div>
+            </div>
+            <div class="tab-group">
+              <div class="tab active">6M</div>
+              <div class="tab">1Y</div>
+              <div class="tab">All</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="lineChart" viewBox="0 0 560 160" height="160"></svg>
+          </div>
+          <div class="spark-bars" id="sparkBars"></div>
+        </div>
+
+        <!-- Donut -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Traffic Sources</div>
+              <div class="panel-sub">Current period</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg id="donutChart" viewBox="0 0 140 140" width="140" height="140"></svg>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="bottom-row">
+
+        <!-- Table -->
+        <div class="panel" style="grid-column: span 2; animation-delay:.4s;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Top Customers</div>
+              <div class="panel-sub">Sorted by revenue</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Plan</th>
+                  <th>Revenue</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="customerTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="panel" style="animation-delay:.5s;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Activity</div>
+              <div class="panel-sub">Live feed</div>
+            </div>
+          </div>
+          <div class="feed" id="activityFeed"></div>
+        </div>
+
+      </div>
+    </div><!-- /content -->
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
